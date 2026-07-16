@@ -50,12 +50,19 @@ namespace MobileRepairMangmentSystem.Controllers
             return Ok(result);
         }
 
-        [HttpPatch("{id}/status")]
-        //[Authorize(Roles = "Admin")]
-        public async Task<IActionResult> SetActiveStatus(int id, [FromQuery] bool isActive)
+        //[HttpPatch("{id}/status")]
+        ////[Authorize(Roles = "Admin")]
+        //public async Task<IActionResult> SetActiveStatus(int id, [FromQuery] bool isActive)
+        //{
+        //    await _customerService.SetActiveStatusAsync(id, isActive);
+        //    return Ok(new { message = $"Customer {(isActive ? "activated" : "deactivated")} successfully." });
+        //}
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
         {
-            await _customerService.SetActiveStatusAsync(id, isActive);
-            return Ok(new { message = $"Customer {(isActive ? "activated" : "deactivated")} successfully." });
+            await _customerService.SetActiveStatusAsync(id, false); 
+            return Ok(new { message = "Customer deleted successfully." });
         }
     }
 }

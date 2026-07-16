@@ -10,5 +10,6 @@ namespace MobileRepairMangmentSystem.Services.Interfaces
         Task<CustomerResponseDto> CreateAsync(CustomerCreateDto dto);
         Task<CustomerResponseDto> UpdateAsync(int customerId, CustomerUpdateDto dto);
         Task<bool> SetActiveStatusAsync(int customerId, bool isActive);
+        Task<bool> DeleteAsync(int customerId);  // ← cusub
     }
 }

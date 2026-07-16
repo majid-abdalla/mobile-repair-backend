@@ -227,10 +227,8 @@
             "description": "OK"
           }
         }
-      }
-    },
-    "/api/Customer/{id}/status": {
-      "patch": {
+      },
+      "delete": {
         "tags": [
           "Customer"
         ],
@@ -242,13 +240,6 @@
             "schema": {
               "type": "integer",
               "format": "int32"
-            }
-          },
-          {
-            "name": "isActive",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
             }
           }
         ],

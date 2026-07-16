@@ -20,7 +20,6 @@ namespace MobileRepairMangmentSystem.Services.Implementations
         public async Task<PagedResultDto<CustomerResponseDto>> GetAllAsync(string? searchTerm, int pageNumber, int pageSize)
         {
             var (items, totalCount) = await _customerRepository.GetAllAsync(searchTerm, pageNumber, pageSize);
-
             return new PagedResultDto<CustomerResponseDto>
             {
                 Items = items.ConvertAll(MapToResponse),
@@ -33,10 +32,8 @@ namespace MobileRepairMangmentSystem.Services.Implementations
         public async Task<CustomerResponseDto> GetByIdAsync(int customerId)
         {
             var customer = await _customerRepository.GetByIdAsync(customerId);
-
             if (customer is null)
                 throw new KeyNotFoundException($"Customer with id {customerId} was not found.");
-
             return MapToResponse(customer);
         }
 
@@ -56,7 +53,6 @@ namespace MobileRepairMangmentSystem.Services.Implementations
 
             var newId = await _customerRepository.CreateAsync(customer);
             var created = await _customerRepository.GetByIdAsync(newId);
-
             return MapToResponse(created!);
         }
 
@@ -74,9 +70,7 @@ namespace MobileRepairMangmentSystem.Services.Implementations
             customer.Phone = dto.Phone;
             customer.Email = dto.Email;
             customer.Address = dto.Address;
-
             await _customerRepository.UpdateAsync(customer);
-
             return MapToResponse(customer);
         }
 
@@ -85,8 +79,22 @@ namespace MobileRepairMangmentSystem.Services.Implementations
             var customer = await _customerRepository.GetByIdAsync(customerId);
             if (customer is null)
                 throw new KeyNotFoundException($"Customer with id {customerId} was not found.");
-
             return await _customerRepository.SetActiveStatusAsync(customerId, isActive);
+        }
+
+        // ← CUSUB
+        public async Task<bool> DeleteAsync(int customerId)
+        {
+            var customer = await _customerRepository.GetByIdAsync(customerId);
+            if (customer is null)
+                throw new KeyNotFoundException($"Customer with id {customerId} was not found.");
+
+            var hasRepairs = await _customerRepository.HasRepairsAsync(customerId);
+            if (hasRepairs)
+                throw new InvalidOperationException(
+                    "Cannot delete this customer — they have existing repairs.");
+
+            return await _customerRepository.DeleteAsync(customerId);
         }
 
         private static CustomerResponseDto MapToResponse(Customer customer)

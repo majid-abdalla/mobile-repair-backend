@@ -128,9 +128,9 @@
   },
   {
     "ContainingType": "MobileRepairMangmentSystem.Controllers.CustomerController",
-    "Method": "SetActiveStatus",
-    "RelativePath": "api/Customer/{id}/status",
-    "HttpMethod": "PATCH",
+    "Method": "Delete",
+    "RelativePath": "api/Customer/{id}",
+    "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -138,11 +138,6 @@
         "Name": "id",
         "Type": "System.Int32",
         "IsRequired": true
-      },
-      {
-        "Name": "isActive",
-        "Type": "System.Boolean",
-        "IsRequired": false
       }
     ],
     "ReturnTypes": []

@@ -199,6 +199,55 @@ namespace MobileRepairMangmentSystem.Repositories.Implementations
             }
         }
 
+        // ← CUSUB: Hubi customer repairs leeyahay
+        public async Task<bool> HasRepairsAsync(int customerId)
+        {
+            const string sql = @"
+                SELECT COUNT(*)
+                FROM Repairs
+                WHERE CustomerId = @CustomerId;";
+
+            try
+            {
+                using var connection = _db.CreateConnection();
+                using var command = new SqlCommand(sql, connection);
+                command.Parameters.AddWithValue("@CustomerId", customerId);
+
+                await connection.OpenAsync();
+                var result = await command.ExecuteScalarAsync();
+                return Convert.ToInt32(result) > 0;
+            }
+            catch (SqlException ex)
+            {
+                _logger.LogError(ex, "Database error in {Method}", nameof(HasRepairsAsync));
+                throw;
+            }
+        }
+
+        // ← CUSUB: Delete dhab ah
+        public async Task<bool> DeleteAsync(int customerId)
+        {
+            const string sql = @"
+                DELETE FROM Customers
+                WHERE CustomerId = @CustomerId;";
+
+            try
+            {
+                using var connection = _db.CreateConnection();
+                using var command = new SqlCommand(sql, connection);
+                command.Parameters.AddWithValue("@CustomerId", customerId);
+
+                await connection.OpenAsync();
+                var rows = await command.ExecuteNonQueryAsync();
+                return rows > 0;
+            }
+            catch (SqlException ex)
+            {
+                _logger.LogError(ex, "Database error in {Method}", nameof(DeleteAsync));
+                throw;
+            }
+        }
+
         private static Customer MapCustomer(SqlDataReader reader)
         {
             return new Customer
